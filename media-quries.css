@@ -1,0 +1,158 @@
+/* ========================================= */
+/* UPDATED RESPONSIVE MASTER CODE            */
+/* ========================================= */
+
+/* --- Desktop Global Fix --- */
+.navbar {
+    position: sticky;
+    top: 0;
+    background: #fff;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 5%;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.nav-right-icons {
+    display: none; /* Desktop par icons hide rahenge */
+}
+
+/* --- Tablet View (1024px) --- */
+@media (max-width: 1024px) {
+    .nav-links { margin-right: 0; gap: 15px; }
+    .logo-icon { margin-left: 20px; }
+    .hero { margin-left: 50px; width: 80%; }
+}
+
+/* --- Mobile View (768px) --- */
+@media (max-width: 768px) {
+    
+    .navbar {
+        padding: 12px 15px !important; /* Kam padding taake edges se touch ho */
+        flex-direction: row !important;
+        justify-content: space-between !important;
+    }
+
+    /* Logo Fix: Bilkul Left Par */
+    .logo {
+        margin-right: auto !important;
+        margin-left: 0 !important;
+        display: flex !important;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .logo-icon { 
+        margin-left: 0 !important; 
+        width: 35px;
+        height: 35px;
+    }
+
+    /* Right Side Icons: Search + Menu Ek Saath */
+    .nav-right-icons {
+        display: flex !important;
+        align-items: center;
+        gap: 15px; /* Icons ke darmiyan gap */
+    }
+
+    .search-trigger {
+        font-size: 20px;
+        color: #475569;
+        cursor: pointer;
+    }
+
+    .hamburger-toggle {
+        display: block !important;
+        font-size: 22px;
+        cursor: pointer;
+        color: #0f172a;
+    }
+
+    /* --- Sidebar Slide Menu (Right side) --- */
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%; 
+        width: 280px;
+        height: 100vh;
+        background: white;
+        flex-direction: column;
+        padding: 80px 30px;
+        box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+        transition: 0.4s ease-in-out;
+        z-index: 1001;
+        align-items: flex-start;
+    }
+
+    .nav-links.active {
+        right: 0; 
+    }
+
+    .close-btn {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        font-size: 30px;
+        color: #000;
+    }
+ 
+    /* --- Hero Section Fix: Bilkul 2nd Image Jaisa --- */
+    .hero {
+        width: 100% !important;
+        margin-left: 0 !important;
+        padding: 50px 15px !important;
+        text-align: left !important; /* Left alignment for text */
+    }
+
+    .hero h1 {
+        font-size: 40px !important; /* Bara font size */
+        line-height: 1.1;
+        font-weight: 900; /* Extra Bold */
+        letter-spacing: -1px;
+    }
+
+    .hero p { 
+        margin: 20px 0 30px 0 !important; 
+        font-size: 18px;
+    }
+
+    /* Buttons aur Features ko bhi left par kar diya */
+    .buttons, .features { 
+        justify-content: flex-start !important; 
+        gap: 15px;
+    }
+
+    /* --- Grids Adjustment --- */
+    .categories-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .course-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* For screens up to 1200px (Large tablets/small desktops) */
+@media screen and (max-width: 1200px) {
+  .categories-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+  }
+}
+
+@media (max-width:600px) {
+    .navbar{
+        background-color: lightseagreen;
+        color: #fff;
+    }
+    span{
+        font-size: 6vw;
+    }
+}
+
+
+
+

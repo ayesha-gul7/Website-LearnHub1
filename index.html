@@ -1,0 +1,1592 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LearnHub - Responsive</title>
+  <link rel="stylesheet" href="media-quries.css">
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* --- GLOBAL RESET --- */
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .Main-Container {
+      justify-content: space-evenly;
+    }
+
+    body {
+      color: #0f172a;
+      overflow-x: hidden; /* Prevents side scrolling */
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* Utility Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* --- NAVBAR --- */
+    /* Laptop/Desktop Navbar Styles */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5%;
+    height: 80px;
+    background: #fff;
+    border-bottom: 1px solid #dadada;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.my-toggle-btn {
+    display: none; /* Desktop par hidden */
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* --- SIDEBAR STYLES (Mobile Specific) --- */
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: -100%; /* Default hidden */
+    width: 280px;
+    height: 100%;
+    background: #fcfdfe;
+    z-index: 2000;
+    transition: 0.4s ease-in-out;
+    padding: 20px;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+}
+
+.sidebar.active { right: 0; }
+
+.close-circle {
+    width: 27px;
+    height: 27px;
+    border: 2px solid #6c99f3; /* Image wala blue circle */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    float: right;
+}
+
+.close-circle i { color: #4b5563; font-size: 16px; }
+
+.s-link {
+    display: block;
+    text-decoration: none;
+    color: #1f2937;
+    font-size: 17px;
+    padding: 15px 0;
+    font-weight: 500;
+}
+
+.s-login-btn {
+    width: 100%;
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
+    font-weight: 600;
+    margin-top: 40px;
+    height: 20px;
+    padding-bottom: 24px;
+    font-size: 15px;
+}
+
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    z-index: 1500;
+}
+
+.sidebar-overlay.active { display: block; }
+
+/* Responsive Logic */
+@media (max-width: 900px) {
+    .nav-links { display: none !important; }
+    .my-toggle-btn { display: block; }
+}
+
+/* --- NAVBAR --- */
+.navbar {
+    display: flex;
+    justify-content: space-between; /* Logo left, Links right */
+    align-items: center;
+    padding: 0 5vw;
+    height: 80px;
+    border-bottom: 2px solid #dadada;
+    background: white;
+    width: 100%;
+}
+
+.navbar {
+    display: flex;
+    justify-content: flex-start; /* Ye sab ko left side par logo ke sath jod dega */
+    gap: 30px; /* Logo aur Links ke darmiyan thoda fasla rakhne ke liye */
+    align-items: center;
+    padding: 0 3vw;
+    height: 100px;
+    border-bottom: 2px solid #dadada;
+}
+
+.logo h4 {
+    font-size: 2vw;
+    font-weight: 700;
+}
+
+.logo h4 {
+    font-size: 1vw;
+}
+
+.menu-icon {
+    display: none; /* Laptop par icon nahi chahiye */
+}
+
+.logo h4 {
+  font-size: 1.3vw;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: 90px;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    background: #2563eb;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+}
+
+.h4 { color: #2563eb; }
+
+/* Aapki mangi hui nav-links ki poori CSS */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px; /* Links ke darmiyan gap */
+    margin-left: 20px;
+}
+
+.nav-icons {
+    display: flex;
+    gap: 15px;
+    font-size: 18px;
+    color: #475569;
+}
+
+
+.cart-icon {
+  margin-left: 300px;
+}
+
+.bell-icon {
+  margin-left: 15px;
+}
+
+
+.my-toggle-btn {
+  display: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #475569;
+    font-weight: 500;
+}
+.nav-links .home { color: #2563eb; }
+
+/* Search Container Styling */
+.search-container {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+}
+.search-icon {
+    position: absolute;
+    left: 15px;
+    color: #64748b;
+}
+
+.search {
+    width: 250px; 
+    padding: 10px 15px 10px 40px;
+    border-radius: 999px;
+    border: 1px solid #e5e7eb;
+    outline: none;
+}
+/* Hamburger Icons (Desktop par hidden) */
+
+/* Sidebar Default Style (Hidden on left) */
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: -100%; /* Shuru mein screen se bahar hoga */
+    width: 280px;
+    height: 100%;
+    background: #ffffff;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+    z-index: 2000;
+    transition: 0.4s ease; /* Slide effect */
+    padding: 20px;
+}
+
+/* Jab sidebar active ho */
+.sidebar.active {
+    right: 0;
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+
+.close-btn {
+    font-size: 24px;
+    color: #2563eb;
+    cursor: pointer;
+    margin-left: 220px;
+}
+
+.sidebar-links {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.sidebar-links a {
+    text-decoration: none;
+    color: #1a1a1a;
+    font-size: 18px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.sidebar-links a:hover { color: #2563eb; }
+
+.sidebar-divider {
+    border: 0;
+    border-top: 1px solid #eee;
+    margin: 10px 0;
+}
+
+.login-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Overlay (Peeche ka black area) */
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    display: none;
+    z-index: 1500;
+}
+
+.sidebar-overlay.active {
+    display: block;
+}
+
+/* Laptop view mein button hide rahega */
+@media (min-width: 769px) {
+    .sidebar, .sidebar-overlay, .my-toggle-btn { display: none; }
+}
+
+/* --- HERO SECTION --- */
+.hero {
+    padding: 0px 30px;
+    margin-top: 100px;
+    margin-left: 100px; /* Laptop pe yehi rahega */
+    width: 55%;         /* Laptop pe text ko phela dega */
+    display: flex;
+    flex-direction: column;
+}
+.responsive-hero-title {
+    /* Laptop pe 70px rahega, lekin 120% zoom pe khud ko adjust karega */
+    font-size: clamp(40px, 5vw, 70px) !important; 
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 25px;
+    color: #0f172a;
+}
+
+
+.badge {
+    display: inline-block;
+    color: #2563eb;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    background-color: white;
+    border: 1px solid darkgray;
+}
+
+/* Jab 120% zoom ho ya screen 1200px se kam ho */
+@media screen and (max-width: 1200px) {
+    .hero {
+        margin-left: 50px; /* Zoom pe margin thoda kam kar diya taake jagah bane */
+        width: 80%;
+    }
+}
+
+/* Jab screen 768px (Mobile/Tablet) ho jaye */
+@media screen and (max-width: 768px) {
+    .hero {
+        margin-left: 0 !important;
+        width: 100% !important;
+        text-align: center; /* Mobile pe center acha lagta hai */
+        padding: 20px;
+    }
+    
+    .responsive-hero-title {
+        font-size: 35px !important;
+    }
+}
+
+
+.hero h1 {
+  font-size: 70px; /* Wahi bara size */
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 25px;
+}
+
+.hero h1 span { color: #2563eb; }
+
+.hero p {
+  font-size: 16px;
+  color: #64748b;
+  max-width: 520px;
+  margin-bottom: 40px;
+}
+
+.buttons {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 50px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  width: 150px;
+}
+
+.btn-secondary {
+  background: white;
+  border: 1px solid #e5e7eb;
+  padding: 14px 28px;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.features {
+  display: flex;
+  gap: 40px;
+  color: #475569;
+  font-size: 15px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.feature-item svg {
+  width: 20px;
+  height: 20px;
+  fill: #1E88E5;
+}
+
+/* Laptop screen par icon ko hide (race) karne ke liye */
+.my-toggle-btn {
+    display: none !important;
+}
+
+/* Mobile screen (768px) par icon ko wapas dikhane ke liye */
+@media screen and (max-width: 768px) {
+    .my-toggle-btn {
+        display: block !important;
+        font-size: 24px;
+        color: #333;
+        cursor: pointer;
+        order: 2; /* Agar logo ke baad chahiye */
+    }
+
+    .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    /* Mobile par links ko hide karne ke liye (agar aapka pehle se code hai) */
+    .nav-links {
+        display: none; 
+    }
+}
+
+
+
+
+/* Laptop par icon ko hide (race) rakhega */
+.my-toggle-btn {
+    display: none !important;
+}
+
+/* Sirf mobile par adjustment karega */
+@media screen and (max-width: 768px) {
+    .navbar {
+        display: flex !important;
+        flex-direction: row !important; /* Ek hi line mein lane ke liye */
+        justify-content: space-between !important; /* Logo left, Menu right */
+        align-items: center !important;
+        padding: 10px 15px !important;
+    }
+
+    .logo {
+        display: flex !important;
+        align-items: center !important;
+        margin: 0 !important; /* Center se hata kar left karne ke liye */
+    }
+
+    .my-toggle-btn {
+        display: block !important; /* Mobile par icon dikhayega */
+        margin: 0 !important;
+    }
+}
+
+
+
+
+/* Mobile menu ke andar links ki setting */
+.mobile-content a {
+  display: block;
+  padding: 15px 0;
+  font-size: 18px;
+  text-decoration: none;
+  color: #475569;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+
+
+.mobile-search-fix .search {
+    width: 100% !important; /* Input box ko poora phela dega */
+    box-sizing: border-box;  /* Padding ko width ke andar rakhega */
+}
+
+    .nav-links .home { color: #2563eb; }
+    .teach{
+      margin-right: 30px;
+    }
+    /* Search Box */
+
+    .search-box i {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    .search {
+      padding: 10px 16px 10px 42px;
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      width: 300px;
+      transition: width 0.3s ease;
+    }
+
+    /* --- HERO SECTION --- */
+    .section {
+      display: flex;
+      justify-content: flex-end;
+    }
+    .hero {
+      padding: 30px 30px;
+      margin-top: 20px;
+    }
+    .badge {
+      display: inline-block;
+      color: #2563eb;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      background-color: white;
+      border: 1px solid darkgray;
+      margin-bottom: 20px;
+    }
+.hero{
+  margin-left: 0;
+  margin-right: auto;
+  margin-left: 100px;
+  width: 50%;
+}
+    
+    .hero h1 {
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 span { color: #2563eb; }
+
+    .hero p {
+      font-size: 18px;
+      color: #64748b;
+      max-width: 520px;
+      margin-bottom: 40px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 50px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      width: 150px;
+    }
+
+    .btn-secondary {
+      background: white;
+      border: 1px solid #e5e7eb;
+      padding: 14px 28px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+  /* Buttons ko poori width dene ke liye */
+  .hero-buttons, .button-container { 
+    display: flex;
+    flex-direction: column; /* Buttons ko upar-niche karne ke liye */
+    gap: 15px;
+    width: 100%;
+    padding: 0 20px; /* Side se thodi jagah chorne ke liye */
+  }
+
+  /* Actual button tag ya class */
+  .btn-primary, .btn-secondary, button {
+    width: 100% !important; /* Poori screen cover karega */
+    display: block;
+    text-align: center;
+    padding: 15px; /* Mobile par bada button clickable hota hai */
+    font-size: 16px;
+  }
+}
+
+    .features {
+      display: flex;
+      gap: 40px;
+      color: #475569;
+      font-size: 15px;
+      padding-right: 100px;
+      flex-wrap: wrap;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+    }
+
+    .feature-item svg {
+      width: 20px;
+      height: 20px;
+      fill: #1E88E5;
+    }
+
+    /* --- CATEGORIES --- */
+    .top-categories { padding: 60px 0; }
+
+    
+    
+    .header { margin-bottom: 10px; margin-top: 40px; }
+    .header h2 { font-size: 28px; font-weight: 600; }
+
+    .sub-header {
+      display: flex;
+      justify-content: space-between; /* Adjusted alignment */
+      align-items: center;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+      gap: 15px;
+
+      
+    }
+
+    .view-all {
+      color: #2563eb;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+    }
+    
+    .view-all img { margin-left: 10px; width: 16px; }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr); /* Default Desktop */
+      gap: 5px;
+    }
+
+    .category-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 0 15px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease;
+      /* Removed fixed width/height so grid controls it */
+      width: 90%; 
+    }
+
+    .category-card:hover { transform: translateY(-5px); }
+
+    .icon-circle {
+      width: 40px;
+      height: 45px;
+      border-radius: 50%;
+      background: #e0f2fe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+    
+
+    /* --- FEATURED COURSES --- */
+    .featured-courses { padding: 60px 0; }
+
+    .featured-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+    }
+
+    .course-card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+      position: relative;
+      transition: transform 0.3s ease;
+      width: 100%; /* Responsive width */
+    }
+
+    .course-card:hover { transform: translateY(-5px); }
+    
+    .course-card img.thumbnail {
+      width: 100%; /* Make image fluid */
+      height: 160px;
+      object-fit: cover;
+    }
+
+    .course-content { padding: 20px; }
+
+    .badge-course {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #facc15;
+      color: #000;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+
+    .course-meta { font-size: 13px; color: #888; margin-bottom: 6px; }
+    .course-title { font-size: 18px; font-weight: 600; margin-bottom: 6px; }
+    .course-instructor { font-size: 14px; color: #555; margin-bottom: 6px; }
+    .course-rating { font-size: 14px; color: #f59e0b; margin-bottom: 6px; }
+    .course-price { font-size: 16px; font-weight: bold; }
+
+    /* --- STATS SECTION --- */
+    .stats-section {
+      background-color: #2563eb;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+      background-size: 30px 30px; 
+      padding: 70px 20px;
+      width: 100%; /* Full width */
+      display: flex;
+      justify-content: center;
+    }
+
+    .stats-wrapper {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 1200px;
+      width: 100%;
+    }
+
+    .stat-card {
+      flex: 1 1 500px; /* Grow, shrink, base width */
+      max-width: 380px;
+      height: 240px;
+      background: rgba(255, 255, 255, 0.08); 
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      transition: transform 0.3s ease;
+      margin-bottom: 20px;
+    }
+
+    .stat-card:hover { transform: translateY(-10px); background: rgba(255, 255, 255, 0.12); }
+    
+    .stat-icon {
+      background: rgba(255, 255, 255, 0.2);
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+    
+    .stat-card h2 { font-size: 48px; font-weight: 800; margin-bottom: 5px; }
+    .stat-card p { font-size: 16px; color: rgba(255, 255, 255, 0.8); font-weight: 500; }
+
+    /* --- CALL TO ACTION (JOIN) --- */
+    .main-wrapper {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding: 50px 20px;
+    }
+
+    .join-card {
+      background-color: #1e1b4b;
+      width: 100%;
+      max-width: 1200px; /* Max width constraint */
+      border-radius: 40px;
+      padding: 80px 20px;
+      text-align: center;
+      color: white;
+      box-sizing: border-box;
+      /* Removed margin-left: 400px - auto handles it via main-wrapper flex */
+    }
+
+    .join-card h3 { font-size: 40px; margin-bottom: 10px; }
+    
+    .join-card p {
+      font-size: 16px;
+      opacity: 0.9;
+      margin-bottom: 30px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      white-space: normal; /* Allow wrap on mobile */
+    }
+
+    .btn-container {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-blue {
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      padding: 18px 45px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 230px;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: white;
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 18px 45px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* --- FOOTER --- */
+    .main-footer {
+      background-color: #020617;
+      color: white;
+      padding: 40px 0 20px 0;
+      width: 100%;
+      padding-right: 140px;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 40px;
+      padding-bottom: 60px;
+    }
+
+    .footer-brand { flex: 2; min-width: 250px; }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .logo-box {
+      background-color: #2563eb;
+      color: white;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    .footer-description {
+      color: #94a3b8;
+      line-height: 1.6;
+      max-width: 320px;
+      font-size: 15px;
+    }
+    .footer-col ul li{
+      padding-right: 150px;
+    }
+
+    .footer-col { min-width: 150px; }
+    .footer-col h4 { font-size: 15px; margin-bottom: 25px; font-weight: 600; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 12px; }
+    .footer-col ul li a { color: #94a3b8; font-size: 14px; transition: 0.3s; }
+    .footer-col ul li a:hover { color: white; }
+
+    
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .copyright { color: #475569; font-size: 14px; }
+    
+    @media (max-width: 768px) {
+    .copyright {
+        white-space: nowrap; /* Text ko zabardasti ek hi line mein rakhega */
+        font-size: 13px;      /* Agar text screen se bahar jaye to size thoda kam kar dein */
+        max-width: none;      /* Purani kisi bhi width limit ko khatam kar dega */
+        text-align: center;
+    }
+}
+
+    .footer-socials a {
+      color: #475569;
+      margin-left: 20px;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+    .footer-socials a:hover { color: white; }
+
+    /* ========================================= */
+    /* MEDIA QUERIES (RESPONSIVE)       */
+    /* ========================================= */
+
+    /* TABLET (max-width: 1024px) */
+    @media (max-width: 1024px) {
+      .hero h1 { font-size: 42px; }
+      
+      .categories-grid {
+        grid-template-columns: repeat(3, 1fr); /* 3 cols on tablet */
+      }
+      
+      .course-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 cols on tablet */
+      }
+
+      .nav-links {
+        gap: 15px;
+      }
+      
+      .search { width: 200px; }
+    }
+
+    /* MOBILE (max-width: 768px) */
+    @media (max-width: 768px) {
+      /* Navbar */
+      .navbar {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+      }
+
+      .nav-links {
+        flex-direction: column;
+        width: 80%;
+        margin: 0;
+        text-align: center;
+      }
+
+      .search-box { width: 100%; }
+      .search { width: 100%; }
+
+      /* Hero */
+      .hero { padding: 40px 20px; text-align: center; }
+      .hero h1 { font-size: 32px; }
+      .hero p { margin: 0 auto 30px auto; }
+      .buttons { justify-content: center; }
+      .features { justify-content: center; gap: 20px; }
+      
+      /* Categories */
+      .categories-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 cols on mobile */
+        gap: 15px;
+      }
+      
+      /* Courses */
+      .course-grid {
+        grid-template-columns: 1fr; /* 1 col on mobile */
+      }
+      
+      /* Join Card */
+      .join-card h3 { font-size: 28px; }
+      .btn-container { flex-direction: column; width: 100%; }
+      .btn-blue, .btn-outline { width: 100%; }
+      
+      /* Footer */
+      .footer-top { flex-direction: column; }
+      .footer-brand { margin-bottom: 20px; }
+      .footer-bottom { flex-direction: column; }
+      .footer-socials a { margin: 0 10px; }
+    }
+    
+    /* Small Mobile (max-width: 480px) */
+    @media (max-width: 480px) {
+      .categories-grid {
+        grid-template-columns: 1fr; /* 1 col on very small screens */
+      }
+    }
+    /* Basic Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+
+
+.search-container {
+
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  margin-left: 30px;
+  width: 300px; /* Aap isse adjust kar sakte hain */
+
+}
+
+
+.search:focus {
+
+  border-color: #2563eb; /* Blue border on focus */
+
+}
+
+
+
+/* Mobile Responsive Fix */
+
+@media (min-width: 100px) {
+    .search-container {
+        max-width: 600px;
+    }
+}
+
+.search {
+  width: 400px;
+}
+
+.s-divider {
+  margin-top: 18px;
+}
+
+/* Mobile view (Phone ke liye) */
+@media screen and (max-width: 480px) {
+    .h4 {
+        font-size: 14px !important; /* !important lagane se ye lazmi chhota hoga */
+    }
+    
+    .logo-icon {
+        width: 25px !important;
+        height: 25px !important;
+        font-size: 12px !important;
+    }
+
+    .logo {
+        gap: 5px !important; /* Mobile pe gap kam karne ke liye */
+    }
+}
+
+/* Laptop pe koi badlao nahi hoga */
+.responsive-hero-title span {
+    display: inline;
+}
+
+/* --- Mobile Fix: Same to Same 2nd Image --- */
+@media screen and (max-width: 480px) {
+    .responsive-hero-title {
+        display: flex;
+        flex-direction: column; /* Isse 3 lines banengi */
+        gap: 2px;
+        font-weight: 800 !important;
+        line-height: 1.1 !important;
+    }
+
+    .line-1 {
+        font-size: 38px !important;
+        color: black;
+    }
+
+    .line-2 {
+        font-size: 32px !important; /* "skills with" thoda chhota */
+        white-space: nowrap !important; /* Ek line mein rakhne ke liye */
+        color: #000;
+    }
+
+    .line-2 .blue-text {
+        font-size: 32px !important; /* "top" ka size line 2 ke barabar */
+        color: #1a73e8 !important;
+    }
+
+    .big-instructors {
+        display: block !important;
+        font-size: 36px !important; /* "instructors" sabse bada (Image ki tarah) */
+        color: #1a73e8 !important;
+        font-weight: 900 !important;
+        margin-top: -5px !important; /* Gap khatam karne ke liye */
+        letter-spacing: -2px !important;
+    }
+}
+
+
+
+  </style>
+
+</head>
+
+<body>
+<div class="main">
+    <nav class="navbar">
+    <div class="logo">
+        <div class="logo-icon">L</div>
+        <h4 class="h4">LearnHub</h4>
+    </div>
+
+    <i class="fa-solid fa-bars my-toggle-btn" id="openSidebar"></i>
+    
+    
+
+    <div class="nav-links">
+        <a class="home" href="#">Home</a>
+        <a href="#">Courses</a>
+        <a href="#">Teach</a>
+        
+        <div class="search-container">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input class="search" type="text" placeholder="Search for courses...">
+            <div class="nav-icons">
+                <i class="fa-solid fa-cart-shopping cart-icon"></i>
+                <i class="fa-regular fa-bell bell-icon"></i>
+            </div>
+        </div>
+    </div>
+</nav>
+
+
+
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <div class="close-circle" id="closeSidebar">
+            <i class="fa-solid fa-xmark"></i>
+        </div>
+    </div>
+    
+    <div class="sidebar-content">
+        <a href="#" class="s-link">Home</a>
+        <a href="#" class="s-link">Courses</a>
+        <a href="#" class="s-link">My Learning</a>
+        <a href="#" class="s-link">Teach on LearnHub</a>
+        
+        <hr class="s-divider">
+        
+        <button class="s-login-btn" style="padding-bottom: 27px;">Log In</button>
+    </div>
+</div>
+
+
+<script>
+  const openBtn = document.getElementById('openSidebar');
+const closeBtn = document.getElementById('closeSidebar');
+const sidebar = document.getElementById('sidebar');
+const overlay = document.getElementById('overlay');
+
+// Open Menu
+openBtn.onclick = () => {
+    sidebar.classList.add('active');
+    overlay.classList.add('active');
+};
+
+// Close Menu Function
+const hideMenu = () => {
+    sidebar.classList.remove('active');
+    overlay.classList.remove('active');
+};
+
+closeBtn.onclick = hideMenu;
+overlay.onclick = hideMenu;
+</script>
+
+
+<div class="sidebar-overlay" id="overlay"></div>
+  <section class="hero">
+      <div style="text-align: inherit;">
+        <div class="badge" style="margin-top: 15px;">🚀 Launch your new career today</div>
+      </div>
+      <br>
+    <h1 class="responsive-hero-title">
+  <span class="line-1" style="color: #000;">Master new</span>
+  <span class="line-2" style="color: #000;">skills with <span class="blue-text">top</span></span>
+  <span class="blue-text big-instructors">instructors</span>
+</h1>
+
+    <p style="font-size: 16px;">
+      Access 5,000+ courses in coding, design, business, and more.
+      
+      <br>
+      <br>
+      Start learning today and transform your career.
+    </p>
+
+    <div class="buttons">
+      <button class="btn-primary">Get Started</button>
+      <button class="btn-secondary">Browse Courses</button>
+    </div>
+
+    <div class="features">
+      <div class="feature-item">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path d="M12 2a10 10 0 1 0 10 10A10.012 10.012 0 0 0 12 2Zm-1 15-5-5 1.414-1.414L11 13.172l5.586-5.586L18 9l-7 8Z"/>
+        </svg>
+        <span>Certified Instructors</span>
+      </div>
+
+      <div class="feature-item">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path d="M12 2a10 10 0 1 0 10 10A10.012 10.012 0 0 0 12 2Zm-1 15-5-5 1.414-1.414L11 13.172l5.586-5.586L18 9l-7 8Z"/>
+        </svg>
+        <span>Lifetime Access</span>
+      </div>
+
+      <div class="feature-item">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path d="M12 2a10 10 0 1 0 10 10A10.012 10.012 0 0 0 12 2Zm-1 15-5-5 1.414-1.414L11 13.172l5.586-5.586L18 9l-7 8Z"/>
+        </svg>
+        <span>Money-back Guarantee</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="top-categories">
+    <div class="container">
+      <div class="header">
+        <h2><b>Top Categories</b></h2>
+      </div>
+
+      <div class="sub-header">
+        <p class="subtitle">Explore our most popular topics</p>
+        <a href="#" class="view-all">
+          View All Categories →
+        </a>
+      </div>
+
+      <div class="categories-grid">
+        <div class="category-card">
+          <div class="icon-circle">
+            <img src="./a stylized illustrat.png" alt="Development" style="width: 30px;">
+          </div>
+          <h3><b style="font-size: 15px;">Development</b></h3>
+          <p style="font-size: 13px; margin-top: 10px;">120 Courses</p>
+        </div>
+
+        <div class="category-card" >
+          <div class="icon-circle">
+            <img src="./a stylized artist's .png" alt="Design" style="width: 30px;">
+          </div>
+          <h3 style="font-size: 15px;"><b>Design</b></h3>
+          <p style="font-size: 13px; margin-top: 10px;">85 Courses</p>
+        </div>
+
+        <div class="category-card">
+          <div class="icon-circle">
+            <img src="./a stylized emoji-sty.png" alt="Business" style="width: 30px;">
+          </div>
+          <h3 style="font-size: 15px;"><b>Business</b></h3>
+          <p style="font-size: 13px; margin-top: 10px;">64 Courses</p>
+        </div>
+
+        <div class="category-card">
+          <div class="icon-circle">
+            <img src="./a stylized icon of a.png" alt="Marketing" style="width: 30px;">
+          </div>
+          <h3 style="font-size: 15px;"><b>Marketing</b></h3>
+          <p style="font-size: 13px; margin-top: 10px;">42 Courses</p>
+        </div>
+
+        <div class="category-card" >
+          <div class="icon-circle">
+            <img src="./camera.png" alt="Photography" style="width: 30px;">
+          </div>
+          <h3 style="font-size: 15px;"><b>Photography</b></h3>
+          <p style="font-size: 13px; margin-top: 10px;">30 Courses</p>
+        </div>
+
+        <div class="category-card" >
+          <div class="icon-circle">
+            <img src="./a stylized purple mu.png" alt="Music" style="width: 30px;">
+          </div>
+          <h3 style="font-size: 15px;"><b>Music</b></h3>
+          <p style="font-size: 13px; margin-top: 10px;">25 Courses</p>
+        </div>
+      </div>
+    </div>
+</section>
+
+<style>
+ .top-categories { padding: 60px 0; }
+    .header { margin-bottom: 10px; margin-top: 40px; }
+
+    .header h2 { font-size: 28px; font-weight: 600; }
+    .sub-header {
+      display: flex;
+      justify-content: space-between; /* Adjusted alignment */
+      align-items: center;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .view-all {
+      color: #2563eb;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .view-all img { margin-left: 10px; width: 16px; }
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr); /* Default Desktop */
+      gap: 5px;
+    }
+
+    .category-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 0 15px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease;
+      /* Removed fixed width/height so grid controls it */
+    }
+
+    .category-card:hover { transform: translateY(-5px); }
+    .icon-circle {
+      width: 40px;
+      height: 45px;
+      border-radius: 50%;
+      background: #e0f2fe;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+/* --- Responsive Fix --- */
+@media (max-width: 1024px) {
+  .categories-grid {
+    grid-template-columns: repeat(3, 1fr); /* Tablet: 3 cards per row */
+  }
+}
+
+@media (max-width: 768px) {
+  .categories-grid {
+    grid-template-columns: repeat(2, 1fr); /* Mobile: 2 cards per row */
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .categories-grid {
+    grid-template-columns: repeat(2, 1fr); /* Small Mobile: still 2 cards */
+    gap: 15px;
+  }
+}
+</style>
+
+  <section class="featured-courses">
+    <div class="container">
+      <div class="featured-header">
+        <div>
+          <h2>Featured Courses</h2>
+          <p>Hand-picked by our editors</p>
+        </div>
+        <a href="#" class="view-all">All Courses →</a>
+      </div>
+
+      <div class="course-grid">
+        <div class="course-card">
+          <div class="badge-course">Bestseller</div>
+          <img class="thumbnail" src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Web Development" />
+          <div class="course-content">
+            <div class="course-meta">Development | All Levels</div>
+            <div class="course-title">Complete Web Development Bootcamp 2025</div>
+            <div class="course-instructor">Sarah Johnson</div>
+            <div class="course-rating">4.8 ★★★★☆ (420)</div>
+            <div class="course-price">$19.99 <del>$89.99</del></div>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <img class="thumbnail" src="https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="UI/UX Design" />
+          <div class="course-content">
+            <div class="course-meta">Design | Beginner</div>
+            <div class="course-title">UI/UX Design Masterclass: From Zero to Hero</div>
+            <div class="course-instructor">David Chen</div>
+            <div class="course-rating">4.9 ★★★★☆ (215)</div>
+            <div class="course-price">$14.99 <del>$74.99</del></div>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <img class="thumbnail" src="https://images.unsplash.com/photo-1557838923-2985c318be48?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Digital Marketing" />
+          <div class="course-content">
+            <div class="course-meta">Marketing | Intermediate</div>
+            <div class="course-title">Digital Marketing Strategy for 2025</div>
+            <div class="course-instructor">Emily Davis</div>
+            <div class="course-rating">4.6 ★★★★☆ (120)</div>
+            <div class="course-price">$59.99</div>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="badge-course">Bestseller</div>
+          <img class="thumbnail" src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="React Advanced" />
+          <div class="course-content">
+            <div class="course-meta">Development | Advanced</div>
+            <div class="course-title">Advanced React Patterns and Performance</div>
+            <div class="course-instructor">Sarah Johnson</div>
+            <div class="course-rating">4.9 ★★★★★ (89)</div>
+            <div class="course-price">$49.99 <del>$99.99</del></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-section">
+    <div class="stats-wrapper">
+      <div class="stat-card">
+        <div class="stat-icon">
+          <i class="fas fa-users"></i> 
+        </div>
+        <h2>50k+</h2>
+        <p>Active Students</p>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">
+          <i class="fas fa-play-circle"></i>
+        </div>
+        <h2>1,200+</h2>
+        <p>Online Courses</p>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">
+          <i class="fas fa-award"></i>
+        </div>
+        <h2>300+</h2>
+        <p>Expert Instructors</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="main-wrapper">
+    <div class="join-card">
+      <h3><b>Join the World's Largest Learning <br> Platform</b></h3>
+      <p style="margin-top: 30px;">Start learning today and get unlimited access to 5,000+ top courses.</p>
+      
+      <div class="btn-container">
+        <button class="btn-blue">Sign Up for Free</button>
+        <button class="btn-outline">Become an Instructor</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="main-footer">
+    <div class="footer-container" >
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <span class="logo-box">L</span> 
+            <h5>LearnHub</h5>
+          </div>
+          <p class="footer-description" style="font-size: 14px;">
+            Empowering learners worldwide to master new skills and achieve their goals through world-class education.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="#">Browse Courses</a></li>
+            <li><a href="#">Mentorship</a></li>
+            <li><a href="#">Pricing</a></li>
+            <li><a href="#">For Business</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Community</h4>
+          <ul>
+            <li><a href="#">Learners</a></li>
+            <li><a href="#">Partners</a></li>
+            <li><a href="#">Developers</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="copyright" style="margin-left: 30px;">
+          © 2025 LearnHub Inc. All rights reserved.
+        </div>
+        <div class="footer-socials" style="display: flex; margin-left: 20px;">
+          <a href="#">Facebook</a>
+          <a href="#">Twitter</a>
+          <a href="#">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+</body>
+</html>
